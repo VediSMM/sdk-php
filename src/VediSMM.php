@@ -15,9 +15,11 @@ use VediSMM\Service\JobsService;
 use VediSMM\Service\MediaService;
 use VediSMM\Service\NetworksService;
 use VediSMM\Service\PersonalTokensService;
+use VediSMM\Service\PluginPublicationsService;
 use VediSMM\Service\PostsService;
 use VediSMM\Service\PreferencesService;
 use VediSMM\Service\ProfileService;
+use VediSMM\Service\ProjectsService;
 use VediSMM\Service\SessionsService;
 use VediSMM\Service\SystemService;
 use VediSMM\Service\TrackingAnalyticsService;
@@ -41,8 +43,10 @@ final class VediSMM
         'groups' => ['createGroup', 'deleteGroup', 'getGroup', 'listGroups', 'replaceGroupAccounts', 'updateGroup'],
         'media' => ['deleteMedia', 'getMedia', 'getMediaContent', 'getSignedMediaContent', 'listMedia', 'uploadMedia'],
         'posts' => ['checkPostConstraints', 'createPostDraft', 'deletePostDraft', 'getPost', 'listPosts', 'schedulePost', 'unschedulePost', 'updatePostDraft'],
-        'jobs' => ['deletePostEverywhere', 'getPublicationJob', 'listPublicationJobs', 'publishPost', 'retryPostTargets'],
-        'calendar' => ['listCalendarEvents'],
+        'jobs' => ['deletePostEverywhere', 'getPublicationJob', 'listPublicationJobs', 'publishPost', 'recoverPostTarget', 'retryPostTargets'],
+        'calendar' => ['listCalendarEvents', 'commitCalendarImport', 'getCalendarReadiness', 'previewCalendarImport'],
+        'projects' => ['archiveProject', 'attachProjectAsset', 'createProject', 'getProject', 'listProjects', 'updateProject'],
+        'pluginPublications' => ['createPluginPublicationDraft', 'preflightPluginPublication', 'publishPluginPublication', 'schedulePluginPublication'],
         'analytics' => ['getAnalyticsAudience', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts'],
         'trackingLinks' => ['archiveTrackingLink', 'createTrackingLink', 'disableTrackingLink', 'getTrackingLink', 'listTrackingLinks'],
         'trackingAnalytics' => ['getTrackingAnalyticsGeo', 'getTrackingAnalyticsSummary', 'getTrackingAnalyticsTimeseries', 'listTrackingAnalyticsLinks', 'listTrackingAnalyticsPosts', 'listTrackingAnalyticsSources'],
@@ -81,6 +85,10 @@ final class VediSMM
 
     public readonly CalendarService $calendar;
 
+    public readonly PluginPublicationsService $pluginPublications;
+
+    public readonly ProjectsService $projects;
+
     public readonly AnalyticsService $analytics;
 
     public readonly TrackingLinksService $trackingLinks;
@@ -107,6 +115,8 @@ final class VediSMM
         $this->posts = new PostsService($this->client);
         $this->jobs = new JobsService($this->client);
         $this->calendar = new CalendarService($this->client);
+        $this->pluginPublications = new PluginPublicationsService($this->client);
+        $this->projects = new ProjectsService($this->client);
         $this->analytics = new AnalyticsService($this->client);
         $this->trackingLinks = new TrackingLinksService($this->client);
         $this->trackingAnalytics = new TrackingAnalyticsService($this->client);

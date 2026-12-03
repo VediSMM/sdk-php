@@ -1,6 +1,6 @@
 # Справочник методов PHP SDK
 
-Фасад предоставляет ровно 94 операции пользовательского API v1. Административных методов намеренно нет.
+Фасад предоставляет ровно 108 операции пользовательского API v1. Административных методов намеренно нет.
 
 Каждый метод принимает необязательный `VediSMM\Value\CallOptions` и возвращает `VediSMM\Value\ApiResponse`.
 
@@ -107,6 +107,7 @@
 
 ## `jobs`
 
+- `recoverPostTarget(?CallOptions $options = null)`
 - `deletePostEverywhere(?CallOptions $options = null)`
 - `getPublicationJob(?CallOptions $options = null)`
 - `listPublicationJobs(?CallOptions $options = null)`
@@ -115,6 +116,9 @@
 
 ## `calendar`
 
+- `commitCalendarImport(?CallOptions $options = null)`
+- `getCalendarReadiness(?CallOptions $options = null)`
+- `previewCalendarImport(?CallOptions $options = null)`
 - `listCalendarEvents(?CallOptions $options = null)`
 
 ## `analytics`
@@ -164,3 +168,19 @@
 - `rotateWebhookSecret(?CallOptions $options = null)`
 - `testWebhook(?CallOptions $options = null)`
 - `updateWebhook(?CallOptions $options = null)`
+
+## `projects`
+
+- `archiveProject(?CallOptions $options = null)`
+- `attachProjectAsset(?CallOptions $options = null)`
+- `createProject(?CallOptions $options = null)`
+- `getProject(?CallOptions $options = null)`
+- `listProjects(?CallOptions $options = null)`
+- `updateProject(?CallOptions $options = null)`
+
+## `pluginPublications`
+
+- `createPluginPublicationDraft(?CallOptions $options = null)`
+- `preflightPluginPublication(?CallOptions $options = null)`
+- `publishPluginPublication(?CallOptions $options = null)`
+- `schedulePluginPublication(?CallOptions $options = null)`

@@ -1,6 +1,6 @@
 # PHP SDK API reference
 
-The facade exposes exactly the 94 user API v1 operations below. Administrative operations are intentionally absent.
+The facade exposes exactly the 108 user API v1 operations below. Administrative operations are intentionally absent.
 
 Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSMM\Value\ApiResponse`.
 
@@ -107,6 +107,7 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 
 ## `jobs`
 
+- `recoverPostTarget(?CallOptions $options = null)`
 - `deletePostEverywhere(?CallOptions $options = null)`
 - `getPublicationJob(?CallOptions $options = null)`
 - `listPublicationJobs(?CallOptions $options = null)`
@@ -115,6 +116,9 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 
 ## `calendar`
 
+- `commitCalendarImport(?CallOptions $options = null)`
+- `getCalendarReadiness(?CallOptions $options = null)`
+- `previewCalendarImport(?CallOptions $options = null)`
 - `listCalendarEvents(?CallOptions $options = null)`
 
 ## `analytics`
@@ -164,3 +168,19 @@ strings for forward compatibility.
 - `rotateWebhookSecret(?CallOptions $options = null)`
 - `testWebhook(?CallOptions $options = null)`
 - `updateWebhook(?CallOptions $options = null)`
+
+## `projects`
+
+- `archiveProject(?CallOptions $options = null)`
+- `attachProjectAsset(?CallOptions $options = null)`
+- `createProject(?CallOptions $options = null)`
+- `getProject(?CallOptions $options = null)`
+- `listProjects(?CallOptions $options = null)`
+- `updateProject(?CallOptions $options = null)`
+
+## `pluginPublications`
+
+- `createPluginPublicationDraft(?CallOptions $options = null)`
+- `preflightPluginPublication(?CallOptions $options = null)`
+- `publishPluginPublication(?CallOptions $options = null)`
+- `schedulePluginPublication(?CallOptions $options = null)`

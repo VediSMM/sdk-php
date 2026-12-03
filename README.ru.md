@@ -1,6 +1,6 @@
 # VediSMM PHP SDK
 
-Официальный нативный PHP-клиент для всех 94 операций пользовательского API VediSMM v1. Административного API в пакете нет.
+Официальный нативный PHP-клиент для всех 108 операций пользовательского API VediSMM v1. Административного API в пакете нет.
 
 [English](README.md) · [Документация API](https://vedismm.ru/docs/api) · [Политика безопасности](SECURITY.md)
 
@@ -16,7 +16,7 @@
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.2.0
+composer require vedismm/sdk:0.3.0
 ```
 
 ## Быстрый старт

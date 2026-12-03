@@ -38,4 +38,10 @@ final class JobsService extends AbstractService
     {
         return $this->call('retryPostTargets', $options);
     }
+
+    /** @return ApiResponse<mixed> */
+    public function recoverPostTarget(?CallOptions $options = null): ApiResponse
+    {
+        return $this->call('recoverPostTarget', $options);
+    }
 }

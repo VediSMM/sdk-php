@@ -12,17 +12,20 @@ final class ContractTest extends TestCase
 {
     public function testCatalogExactlyMatchesCanonicalUserOperations(): void
     {
+        foreach (['getCalendarReadiness', 'previewCalendarImport', 'commitCalendarImport', 'recoverPostTarget'] as $id) {
+            self::assertArrayHasKey($id, \VediSMM\OperationCatalog::all());
+        }
         $raw = file_get_contents(__DIR__ . '/../contract/sdk-operations.json');
         self::assertIsString($raw);
         $manifest = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
         if (!\is_array($manifest)) {
             self::fail('Manifest must decode to an object');
         }
-        self::assertSame('1.1.0', $manifest['contract_version'] ?? null);
-        self::assertSame('08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a', $manifest['contract_sha256'] ?? null);
-        self::assertSame(94, $manifest['operation_count'] ?? null);
+        self::assertSame('1.5.0', $manifest['contract_version'] ?? null);
+        self::assertSame('c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53', $manifest['contract_sha256'] ?? null);
+        self::assertSame(108, $manifest['operation_count'] ?? null);
         self::assertSame(
-            'ef9aa367244e0ac40038436ee241a677eb9c6f009aafa7694d98972667fd23b7',
+            '9a21eb4eba34f7b87f80879b647e8ef8e4def1206548867ead0e58457bcd51e7',
             hash('sha256', $raw),
         );
         $operations = $manifest['operations'] ?? null;
@@ -40,7 +43,7 @@ final class ContractTest extends TestCase
         sort($expected);
         sort($actual);
 
-        self::assertCount(94, $actual);
+        self::assertCount(108, $actual);
         self::assertSame($expected, $actual);
         self::assertSame([], array_filter(
             OperationCatalog::all(),

@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows Semantic Versioning.
 
+## 0.3.0 — 2026-12-03
+
+- Synchronized the public API operation catalog, including projects and agent publication operations.
+- Added calendar readiness, CSV validation and commit, and recovery of individual skipped publication targets.
+
 ## [0.2.0] - 2026-08-15
 
 - Added typed tracking-link creation, listing, reading, disabling, archiving, and cursor iteration without destination updates or client-side URL rewriting.
