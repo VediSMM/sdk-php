@@ -56,7 +56,7 @@ foreach ($ownership as $operations) {
 }
 $missingOwnership = array_diff(array_keys($catalog), array_keys($owned));
 $unknownOwnership = array_diff(array_keys($owned), array_keys($catalog));
-if (count($catalog) !== 108 || count($owned) !== 108 || $missingOwnership !== [] || $unknownOwnership !== []) {
+if (count($catalog) !== 112 || count($owned) !== 112 || $missingOwnership !== [] || $unknownOwnership !== []) {
     fwrite(STDERR, "Operation catalog and service ownership differ\n");
     exit(1);
 }
@@ -68,4 +68,4 @@ foreach (array_keys($catalog) as $operation) {
     }
 }
 
-fwrite(STDOUT, "Documentation covers all 108 operations in English and Russian.\n");
+fwrite(STDOUT, "Documentation covers all 112 operations in English and Russian.\n");

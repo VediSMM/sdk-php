@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace VediSMM;
 
 use VediSMM\Service\AccountsService;
+use VediSMM\Service\AgencyService;
 use VediSMM\Service\AnalyticsService;
 use VediSMM\Service\AuditService;
 use VediSMM\Service\AuthService;
@@ -34,12 +35,13 @@ final class VediSMM
         'auth' => ['forgotPassword', 'login', 'logout', 'logoutAll', 'refresh', 'register', 'resendVerification', 'resetPassword', 'verifyEmail'],
         'profile' => ['changePassword', 'deleteMe', 'getMe', 'updateMe'],
         'sessions' => ['getSession', 'listSessions', 'revokeSession'],
+        'agency' => ['listAgencyClients', 'inviteAgencyClient', 'revokeAgencyClient'],
         'audit' => ['listAuditEvents'],
         'personalTokens' => ['createPersonalToken', 'getPersonalToken', 'listPersonalTokens', 'revokePersonalToken', 'rotatePersonalToken', 'updatePersonalToken'],
         'preferences' => ['createContentTemplate', 'deleteContentTemplate', 'getContentTemplate', 'getSignatures', 'listContentTemplates', 'replaceSignatures', 'updateContentTemplate'],
         'networks' => ['getNetwork', 'listNetworks'],
         'connections' => ['cancelAccountConnection', 'confirmAccountConnection', 'getAccountConnection', 'startAccountConnection'],
-        'accounts' => ['disconnectAccount', 'getAccount', 'listAccounts', 'verifyAccount'],
+        'accounts' => ['checkCommentAttachmentCapabilities', 'disconnectAccount', 'getAccount', 'listAccounts', 'verifyAccount'],
         'groups' => ['createGroup', 'deleteGroup', 'getGroup', 'listGroups', 'replaceGroupAccounts', 'updateGroup'],
         'media' => ['deleteMedia', 'getMedia', 'getMediaContent', 'getSignedMediaContent', 'listMedia', 'uploadMedia'],
         'posts' => ['checkPostConstraints', 'createPostDraft', 'deletePostDraft', 'getPost', 'listPosts', 'schedulePost', 'unschedulePost', 'updatePostDraft'],
@@ -62,6 +64,8 @@ final class VediSMM
     public readonly ProfileService $profile;
 
     public readonly SessionsService $sessions;
+
+    public readonly AgencyService $agency;
 
     public readonly AuditService $audit;
 
@@ -104,6 +108,7 @@ final class VediSMM
         $this->auth = new AuthService($this->client);
         $this->profile = new ProfileService($this->client);
         $this->sessions = new SessionsService($this->client);
+        $this->agency = new AgencyService($this->client);
         $this->audit = new AuditService($this->client);
         $this->personalTokens = new PersonalTokensService($this->client);
         $this->preferences = new PreferencesService($this->client);
