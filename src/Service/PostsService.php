@@ -11,8 +11,8 @@ use VediSMM\Value\CallOptions;
 /**
  * @phpstan-type TrackingSettings array{shorten_links: bool, add_source: bool}
  * @phpstan-type PostTrackingRequestOptions array{tracking: TrackingSettings}
- * @phpstan-type PostCreateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, options?: PostTrackingRequestOptions}
- * @phpstan-type PostUpdateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, options?: PostTrackingRequestOptions}
+ * @phpstan-type PostCreateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
+ * @phpstan-type PostUpdateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
  */
 final class PostsService extends AbstractService
 {

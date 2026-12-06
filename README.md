@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.3.0
+composer require vedismm/sdk:0.4.0
 ```
 
 ## Quick start
@@ -72,3 +72,9 @@ the existing `Paginator`.
 - Webhook verification signs the original bytes and supports an atomic replay store.
 
 See the [English guide](docs/en/guide.md) and [API reference](docs/en/api-reference.md) for tracking settings, click analytics, pagination, ETags, media, jobs, and webhooks.
+
+## Original files in a VK first comment
+
+Upload owned JPEG or PNG files with the media upload operation. Set the text multipart field `preserve_original` to `true` to retain the original bytes and metadata. Pass up to ten media IDs in `first_comment_media_ids` in the JSON body for creating or updating a draft. These files are separate from `media_ids` for the body of the post. Select a VK wall destination and optionally set `first_comment`. For an update, an empty list clears the files and omission preserves them.
+
+In `CallOptions::multipart`, include `"preserve_original" => "true"` alongside the `CURLFile`.
