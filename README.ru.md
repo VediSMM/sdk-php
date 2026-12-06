@@ -1,6 +1,6 @@
 # VediSMM PHP SDK
 
-Официальный нативный PHP-клиент для всех 108 операций пользовательского API VediSMM v1. Административного API в пакете нет.
+Официальный нативный PHP-клиент для всех 112 операций пользовательского API VediSMM v1. Административного API в пакете нет.
 
 [English](README.md) · [Документация API](https://vedismm.ru/docs/api) · [Политика безопасности](SECURITY.md)
 
@@ -16,7 +16,7 @@
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.4.0
+composer require vedismm/sdk:0.5.0
 ```
 
 ## Быстрый старт
@@ -79,3 +79,7 @@ list helpers следуют по server cursors через существующ�
 Чтобы сохранить исходные байты и метаданные в медиатеке ВедиSMM, укажите текстовое поле `preserve_original=true` в multipart-запросе.
 
 Добавьте `"preserve_original" => "true"` рядом с `CURLFile` в `CallOptions::multipart`.
+
+## Агентские клиенты
+
+Операции `listAgencyClients`, `inviteAgencyClient` и `revokeAgencyClient` входят в сервис агентства и работают с `agency:read` / `agency:write`. Клиент подтверждает приглашение в веб-кабинете.

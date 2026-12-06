@@ -1,6 +1,6 @@
 # VediSMM PHP SDK
 
-Official native PHP client for all 108 operations of the VediSMM user API v1. The package contains no administrative API.
+Official native PHP client for all 112 operations of the VediSMM user API v1. The package contains no administrative API.
 
 [Русская версия](README.ru.md) · [API documentation](https://vedismm.ru/docs/api) · [Security policy](SECURITY.md)
 
@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.4.0
+composer require vedismm/sdk:0.5.0
 ```
 
 ## Quick start
@@ -80,3 +80,7 @@ Upload JPEG or PNG images with the media upload operation. Pass up to ten media 
 To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
 
 In `CallOptions::multipart`, include `"preserve_original" => "true"` alongside the `CURLFile`.
+
+## Agency clients
+
+The agency service exposes `listAgencyClients`, `inviteAgencyClient` and `revokeAgencyClient` using `agency:read` / `agency:write`. Clients confirm invitations in the web dashboard.

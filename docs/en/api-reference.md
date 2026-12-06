@@ -1,6 +1,6 @@
 # PHP SDK API reference
 
-The facade exposes exactly the 108 user API v1 operations below. Administrative operations are intentionally absent.
+The facade exposes exactly the 112 user API v1 operations below. Administrative operations are intentionally absent.
 
 Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSMM\Value\ApiResponse`.
 
@@ -47,6 +47,12 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 - `rotatePersonalToken(?CallOptions $options = null)`
 - `updatePersonalToken(?CallOptions $options = null)`
 
+## `agency`
+
+- `listAgencyClients(?CallOptions $options = null)`
+- `inviteAgencyClient(?CallOptions $options = null)`
+- `revokeAgencyClient(?CallOptions $options = null)`
+
 ## `preferences`
 
 - `createContentTemplate(?CallOptions $options = null)`
@@ -71,6 +77,7 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 
 ## `accounts`
 
+- `checkCommentAttachmentCapabilities(?CallOptions $options = null)`
 - `disconnectAccount(?CallOptions $options = null)`
 - `getAccount(?CallOptions $options = null)`
 - `listAccounts(?CallOptions $options = null)`

@@ -10,6 +10,12 @@ use VediSMM\Value\CallOptions;
 final class AccountsService extends AbstractService
 {
     /** @return ApiResponse<mixed> */
+    public function checkCommentAttachmentCapabilities(?CallOptions $options = null): ApiResponse
+    {
+        return $this->call('checkCommentAttachmentCapabilities', $options);
+    }
+
+    /** @return ApiResponse<mixed> */
     public function disconnectAccount(?CallOptions $options = null): ApiResponse
     {
         return $this->call('disconnectAccount', $options);
