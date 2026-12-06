@@ -16,7 +16,7 @@
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.3.0
+composer require vedismm/sdk:0.4.0
 ```
 
 ## Быстрый старт
@@ -71,3 +71,11 @@ list helpers следуют по server cursors через существующ�
 - Подпись webhook проверяется по исходным байтам и может использовать атомарное replay-хранилище.
 
 Подробности о tracking settings, аналитике, pagination и ETag находятся в [русском руководстве](docs/ru/guide.md) и [справочнике методов](docs/ru/api-reference.md).
+
+## Фото в первом комментарии ВКонтакте
+
+Загрузите JPEG или PNG методом загрузки медиа. При создании или редактировании черновика передайте до десяти ID через `first_comment_media_ids` в теле JSON. Поле `media_ids` относится к самой записи. Выберите хотя бы одну цель ВКонтакте с доступом к загрузке фото и при необходимости добавьте текст в `first_comment`. ВКонтакте может обработать фото при загрузке. Другие цели получают текст комментария, если поддерживают его. При редактировании пустой массив удаляет фото комментария, отсутствие поля сохраняет их.
+
+Чтобы сохранить исходные байты и метаданные в медиатеке ВедиSMM, укажите текстовое поле `preserve_original=true` в multipart-запросе.
+
+Добавьте `"preserve_original" => "true"` рядом с `CURLFile` в `CallOptions::multipart`.

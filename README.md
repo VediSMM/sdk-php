@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.3.0
+composer require vedismm/sdk:0.4.0
 ```
 
 ## Quick start
@@ -72,3 +72,11 @@ the existing `Paginator`.
 - Webhook verification signs the original bytes and supports an atomic replay store.
 
 See the [English guide](docs/en/guide.md) and [API reference](docs/en/api-reference.md) for tracking settings, click analytics, pagination, ETags, media, jobs, and webhooks.
+
+## Photos in a VK first comment
+
+Upload JPEG or PNG images with the media upload operation. Pass up to ten media IDs in `first_comment_media_ids` in the JSON body for creating or updating a draft. Use `media_ids` for the post body. Select at least one VK wall destination with native photo upload available and optionally set `first_comment`. VK may process photos during upload. Other eligible destinations receive the text comment. For an update, an empty list clears the images and omission preserves them.
+
+To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
+
+In `CallOptions::multipart`, include `"preserve_original" => "true"` alongside the `CURLFile`.
