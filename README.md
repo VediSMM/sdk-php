@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.5.0
+composer require vedismm/sdk:0.6.0
 ```
 
 ## Quick start
@@ -72,6 +72,10 @@ the existing `Paginator`.
 - Webhook verification signs the original bytes and supports an atomic replay store.
 
 See the [English guide](docs/en/guide.md) and [API reference](docs/en/api-reference.md) for tracking settings, click analytics, pagination, ETags, media, jobs, and webhooks.
+
+## Photo layout for VK community posts
+
+For a regular VK community post with 2–10 photos and no other media, send `vk_photo_layout` alongside `media_ids`. Use `"grid"` for a grid or `"carousel"` for the default carousel. Omit the field on PATCH to keep the saved choice. This setting has no effect on stories, personal pages or other networks.
 
 ## Photos in a VK first comment
 

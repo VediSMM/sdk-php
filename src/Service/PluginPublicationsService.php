@@ -7,12 +7,20 @@ namespace VediSMM\Service;
 use VediSMM\Value\ApiResponse;
 use VediSMM\Value\CallOptions;
 
+/**
+ * @phpstan-import-type VkPhotoLayout from PostsService
+ * @phpstan-import-type PostTrackingRequestOptions from PostsService
+ * @phpstan-type PluginDraftRequest array{project_id: string, title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, vk_photo_layout?: VkPhotoLayout, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_attachment_mode?: 'photo'|'document', first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
+ */
 final class PluginPublicationsService extends AbstractService
 {
-    /** @return ApiResponse<mixed> */
-    public function createPluginPublicationDraft(?CallOptions $options = null): ApiResponse
+    /**
+     * @param PluginDraftRequest|CallOptions|null $options
+     * @return ApiResponse<mixed>
+     */
+    public function createPluginPublicationDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null): ApiResponse
     {
-        return $this->call('createPluginPublicationDraft', $options);
+        return $this->call('createPluginPublicationDraft', self::requestOptions($options, $callOptions));
     }
 
     /** @return ApiResponse<mixed> */
