@@ -16,7 +16,7 @@
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.5.0
+composer require vedismm/sdk:0.6.0
 ```
 
 ## Быстрый старт
@@ -71,6 +71,10 @@ list helpers следуют по server cursors через существующ�
 - Подпись webhook проверяется по исходным байтам и может использовать атомарное replay-хранилище.
 
 Подробности о tracking settings, аналитике, pagination и ETag находятся в [русском руководстве](docs/ru/guide.md) и [справочнике методов](docs/ru/api-reference.md).
+
+## Раскладка фотографий в сообществе ВКонтакте
+
+Для обычной записи с 2–10 фотографиями без других медиа передайте `vk_photo_layout` на одном уровне с `media_ids`. Значение `"grid"` включает сетку, `"carousel"` — карусель по умолчанию. Если пропустить поле в PATCH, сохранится прежний выбор. Настройка не влияет на истории, личные страницы и другие соцсети.
 
 ## Фото в первом комментарии ВКонтакте
 

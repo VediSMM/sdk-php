@@ -4,22 +4,26 @@ declare(strict_types=1);
 
 namespace VediSMM\Service;
 
-use VediSMM\Exception\ConfigurationException;
 use VediSMM\Value\ApiResponse;
 use VediSMM\Value\CallOptions;
 
 /**
  * @phpstan-type TrackingSettings array{shorten_links: bool, add_source: bool}
  * @phpstan-type PostTrackingRequestOptions array{tracking: TrackingSettings}
- * @phpstan-type PostCreateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
- * @phpstan-type PostUpdateRequest array{title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
+ * @phpstan-type VkPhotoLayout 'carousel'|'grid'
+ * @phpstan-type PostConstraintRequest array{format?: 'post'|'story', content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, vk_photo_layout?: VkPhotoLayout, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_attachment_mode?: 'photo'|'document', first_comment_media_ids?: list<positive-int>}
+ * @phpstan-type PostCreateRequest array{format?: 'post'|'story', title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, vk_photo_layout?: VkPhotoLayout, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_attachment_mode?: 'photo'|'document', first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
+ * @phpstan-type PostUpdateRequest PostCreateRequest
  */
 final class PostsService extends AbstractService
 {
-    /** @return ApiResponse<mixed> */
-    public function checkPostConstraints(?CallOptions $options = null): ApiResponse
+    /**
+     * @param PostConstraintRequest|CallOptions|null $options
+     * @return ApiResponse<mixed>
+     */
+    public function checkPostConstraints(array|CallOptions|null $options = null, ?CallOptions $callOptions = null): ApiResponse
     {
-        return $this->call('checkPostConstraints', $options);
+        return $this->call('checkPostConstraints', self::requestOptions($options, $callOptions));
     }
 
     /**
@@ -68,22 +72,5 @@ final class PostsService extends AbstractService
     public function updatePostDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null): ApiResponse
     {
         return $this->call('updatePostDraft', self::requestOptions($options, $callOptions));
-    }
-
-    /** @param array<string, mixed>|CallOptions|null $request */
-    private static function requestOptions(array|CallOptions|null $request, ?CallOptions $callOptions): ?CallOptions
-    {
-        if ($request instanceof CallOptions) {
-            if ($callOptions !== null) {
-                throw new ConfigurationException('callOptions must be omitted when the first argument is CallOptions');
-            }
-
-            return $request;
-        }
-        if ($request === null) {
-            return $callOptions;
-        }
-
-        return ($callOptions ?? new CallOptions())->with(body: $request, replaceBody: true);
     }
 }

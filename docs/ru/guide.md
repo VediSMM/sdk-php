@@ -30,6 +30,24 @@
 фабрики для двух управляемых conditional headers. Их валидация и сериализация
 по-прежнему выполняются внутри `Client`.
 
+## Раскладка фотографий в сообществе ВКонтакте
+
+Для обычной записи с 2–10 фотографиями без других медиа передайте `vk_photo_layout` на одном уровне с `media_ids`. Значение `"grid"` включает сетку, `"carousel"` — карусель по умолчанию. Если пропустить поле в PATCH, сохранится прежний выбор. Настройка не влияет на истории, личные страницы и другие соцсети.
+
+Подставьте ID подключённого сообщества и двух загруженных фотографий. Пример проверяет ограничения и сохраняет черновик без публикации.
+
+```php
+use VediSMM\Helper\Idempotency;
+use VediSMM\Value\CallOptions;
+
+$photos = ['account_ids' => [42], 'media_ids' => [31, 32], 'vk_photo_layout' => 'grid'];
+$sdk->posts->checkPostConstraints($photos);
+$saved = $sdk->posts->createPostDraft($photos, CallOptions::idempotent(Idempotency::key()));
+echo $saved->data['data']['options']['vk_photo_layout'];
+```
+
+Чтобы вернуть карусель, вызовите `updatePostDraft` с актуальным ETag и телом `{"vk_photo_layout": "carousel"}`. Для `createPluginPublicationDraft` добавьте в запрос `project_id`. В сохранённой записи раскладка доступна в `data.options.vk_photo_layout`. Перед подтверждением публикации проверьте поле `data.vk_photo_layout` в ответе `preflightPluginPublication`.
+
 ## Трекинговые ссылки
 
 При создании короткой ссылки исходный destination передаётся без изменений.

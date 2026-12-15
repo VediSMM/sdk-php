@@ -103,7 +103,7 @@
 
 ## `posts`
 
-- `checkPostConstraints(?CallOptions $options = null)`
+- `checkPostConstraints(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` принимает массив `PostConstraintRequest` или `CallOptions`.
 - `createPostDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` принимает типизированный `PostCreateRequest` array или исходную low-level форму `CallOptions`.
 - `deletePostDraft(?CallOptions $options = null)`
 - `getPost(?CallOptions $options = null)`
@@ -187,7 +187,7 @@
 
 ## `pluginPublications`
 
-- `createPluginPublicationDraft(?CallOptions $options = null)`
+- `createPluginPublicationDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` принимает массив `PluginDraftRequest` или `CallOptions`.
 - `preflightPluginPublication(?CallOptions $options = null)`
 - `publishPluginPublication(?CallOptions $options = null)`
 - `schedulePluginPublication(?CallOptions $options = null)`

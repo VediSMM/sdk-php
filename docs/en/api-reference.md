@@ -103,7 +103,7 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 
 ## `posts`
 
-- `checkPostConstraints(?CallOptions $options = null)`
+- `checkPostConstraints(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` accepts a `PostConstraintRequest` array or `CallOptions`.
 - `createPostDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` accepts a typed `PostCreateRequest` array or the original low-level `CallOptions` form.
 - `deletePostDraft(?CallOptions $options = null)`
 - `getPost(?CallOptions $options = null)`
@@ -187,7 +187,7 @@ strings for forward compatibility.
 
 ## `pluginPublications`
 
-- `createPluginPublicationDraft(?CallOptions $options = null)`
+- `createPluginPublicationDraft(array|CallOptions|null $options = null, ?CallOptions $callOptions = null)` accepts a `PluginDraftRequest` array or `CallOptions`.
 - `preflightPluginPublication(?CallOptions $options = null)`
 - `publishPluginPublication(?CallOptions $options = null)`
 - `schedulePluginPublication(?CallOptions $options = null)`
