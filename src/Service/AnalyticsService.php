@@ -38,4 +38,10 @@ final class AnalyticsService extends AbstractService
     {
         return $this->call('listAnalyticsPosts', $options);
     }
+
+    /** @return ApiResponse<mixed> */
+    public function listAnalyticsVkPosts(?CallOptions $options = null): ApiResponse
+    {
+        return $this->call('listAnalyticsVkPosts', $options);
+    }
 }

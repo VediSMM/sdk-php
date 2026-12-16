@@ -14,6 +14,7 @@ use VediSMM\Service\ConnectionsService;
 use VediSMM\Service\GroupsService;
 use VediSMM\Service\JobsService;
 use VediSMM\Service\MediaService;
+use VediSMM\Service\MobileService;
 use VediSMM\Service\NetworksService;
 use VediSMM\Service\PersonalTokensService;
 use VediSMM\Service\PluginPublicationsService;
@@ -49,7 +50,8 @@ final class VediSMM
         'calendar' => ['listCalendarEvents', 'commitCalendarImport', 'getCalendarReadiness', 'previewCalendarImport'],
         'projects' => ['archiveProject', 'attachProjectAsset', 'createProject', 'getProject', 'listProjects', 'updateProject'],
         'pluginPublications' => ['createPluginPublicationDraft', 'preflightPluginPublication', 'publishPluginPublication', 'schedulePluginPublication'],
-        'analytics' => ['getAnalyticsAudience', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts'],
+        'analytics' => ['getAnalyticsAudience', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts', 'listAnalyticsVkPosts'],
+        'mobile' => ['getMobileActivity', 'getMobileThread', 'listMobileComments', 'respondMobileThread'],
         'trackingLinks' => ['archiveTrackingLink', 'createTrackingLink', 'disableTrackingLink', 'getTrackingLink', 'listTrackingLinks'],
         'trackingAnalytics' => ['getTrackingAnalyticsGeo', 'getTrackingAnalyticsSummary', 'getTrackingAnalyticsTimeseries', 'listTrackingAnalyticsLinks', 'listTrackingAnalyticsPosts', 'listTrackingAnalyticsSources'],
         'webhooks' => ['createWebhook', 'deleteWebhook', 'getWebhook', 'getWebhookDelivery', 'listWebhookDeliveries', 'listWebhooks', 'retryWebhookDelivery', 'rotateWebhookSecret', 'testWebhook', 'updateWebhook'],
@@ -94,6 +96,7 @@ final class VediSMM
     public readonly ProjectsService $projects;
 
     public readonly AnalyticsService $analytics;
+    public readonly MobileService $mobile;
 
     public readonly TrackingLinksService $trackingLinks;
 
@@ -123,6 +126,7 @@ final class VediSMM
         $this->pluginPublications = new PluginPublicationsService($this->client);
         $this->projects = new ProjectsService($this->client);
         $this->analytics = new AnalyticsService($this->client);
+        $this->mobile = new MobileService($this->client);
         $this->trackingLinks = new TrackingLinksService($this->client);
         $this->trackingAnalytics = new TrackingAnalyticsService($this->client);
         $this->webhooks = new WebhooksService($this->client);
