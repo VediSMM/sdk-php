@@ -251,7 +251,7 @@ final class ServicesTest extends TestCase
         $actualIds = array_keys($actual);
         sort($actualIds);
 
-        self::assertCount(112, $actualIds);
+        self::assertCount(117, $actualIds);
         self::assertSame($expected, $actualIds);
     }
 
