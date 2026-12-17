@@ -10,7 +10,7 @@ use VediSMM\Value\CallOptions;
 /**
  * @phpstan-import-type VkPhotoLayout from PostsService
  * @phpstan-import-type PostTrackingRequestOptions from PostsService
- * @phpstan-type PluginDraftRequest array{project_id: string, title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, vk_photo_layout?: VkPhotoLayout, vk_story?: bool, comments_disabled_for?: list<'vk'|'ok'>, vk_photo_crops?: list<array{media_id: positive-int, x: int, y: int, width: positive-int, height: positive-int}>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_attachment_mode?: 'photo'|'document', first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
+ * @phpstan-type PluginDraftRequest array{project_id: string, title?: string, content?: string, link?: string|null, account_ids?: list<int>, group_ids?: list<int>, media_ids?: list<int>, vk_photo_layout?: VkPhotoLayout, vk_story?: bool, vk_message_button?: bool, comments_disabled_for?: list<'vk'|'ok'>, vk_photo_crops?: list<array{media_id: positive-int, x: int, y: int, width: positive-int, height: positive-int}>, content_overrides?: array<string, string>, append_signature?: bool, first_comment?: string, first_comment_attachment_mode?: 'photo'|'document', first_comment_media_ids?: list<positive-int>, options?: PostTrackingRequestOptions}
  */
 final class PluginPublicationsService extends AbstractService
 {
