@@ -26,7 +26,7 @@ final class VkPhotoLayoutTest extends TestCase
             new TransportResponse(200, [], '{"data":{"vk_photo_layout":"grid"}}'),
         ]);
         $sdk = new VediSMM(new Client(new Config('token'), $transport));
-        $photos = ['account_ids' => [2], 'media_ids' => [31, 32], 'vk_photo_layout' => 'grid', 'vk_story' => true];
+        $photos = ['account_ids' => [2], 'media_ids' => [31, 32], 'vk_photo_layout' => 'grid', 'vk_story' => true, 'vk_message_button' => true];
         $draft = $photos + ['title' => 'Album'];
         $plugin = $draft + ['project_id' => '00000000-0000-4000-8000-000000000001'];
 
