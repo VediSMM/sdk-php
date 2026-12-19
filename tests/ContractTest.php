@@ -21,11 +21,11 @@ final class ContractTest extends TestCase
         if (!\is_array($manifest)) {
             self::fail('Manifest must decode to an object');
         }
-        self::assertSame('1.13.0', $manifest['contract_version'] ?? null);
-        self::assertSame('d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382', $manifest['contract_sha256'] ?? null);
+        self::assertSame('1.15.0', $manifest['contract_version'] ?? null);
+        self::assertSame('996827ebe5931cfd03332679b1896c76708554be58fe6b158920c53ba9ee9963', $manifest['contract_sha256'] ?? null);
         self::assertSame(117, $manifest['operation_count'] ?? null);
         self::assertSame(
-            '0224b9f06ebcbd43bab424ee267957bbd1de2a3ffee8dbf427726960e674e130',
+            '9fe830bf509ea4190d6ad557eef0d1589efc6a3da137b9e748922e41554b025e',
             hash('sha256', $raw),
         );
         $operations = $manifest['operations'] ?? null;

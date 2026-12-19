@@ -135,6 +135,9 @@ final class Client
         if ($token !== null) {
             $headers['Authorization'] = 'Bearer ' . $token;
             $headers['X-API-Token'] = $token;
+            if (!isset(array_change_key_case($headers)['x-vedismm-client'])) {
+                $headers['X-VediSMM-Client'] = 'sdk-php';
+            }
         }
         if ($options->idempotencyKey !== null) {
             self::validateHeaderValue('idempotencyKey', $options->idempotencyKey);
