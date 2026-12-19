@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.8.0
+composer require vedismm/sdk:0.8.1
 ```
 
 ## Quick start
@@ -102,3 +102,7 @@ Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected net
 ## VK community message button
 
 Send `"vk_message_button": true` at the top level of a constraint check or draft request. Connect a community via VK ID, enable its messages and attach 1–10 photos without video. The button opens the chat of the publishing community. Check `options.vk_message_button` in the post response and `vk_message_button` at preflight. Omit the field on PATCH to keep the choice or send `false` to disable it. Obtain fresh approval after changes.
+
+## Request limits
+
+Authenticated requests send `sdk-php` in `X-VediSMM-Client`. API, MCP, SDK and plugin requests share a per-user quota. On HTTP 429, wait for the number of seconds in `Retry-After`. Check usage in the [dashboard](https://vedismm.ru/app/api).
