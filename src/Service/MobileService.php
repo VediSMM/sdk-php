@@ -16,6 +16,12 @@ final class MobileService extends AbstractService
     }
 
     /** @return ApiResponse<mixed> */
+    public function getMobileAudience(?CallOptions $options = null): ApiResponse
+    {
+        return $this->call('getMobileAudience', $options);
+    }
+
+    /** @return ApiResponse<mixed> */
     public function getMobileThread(?CallOptions $options = null): ApiResponse
     {
         return $this->call('getMobileThread', $options);

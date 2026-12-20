@@ -1,6 +1,6 @@
 # PHP SDK API reference
 
-The facade exposes exactly the 118 user API v1 operations below. Administrative operations are intentionally absent.
+The facade exposes exactly the 119 user API v1 operations below. Administrative operations are intentionally absent.
 
 Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSMM\Value\ApiResponse`.
 
@@ -141,6 +141,7 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 ## `mobile`
 
 - `getMobileActivity(?CallOptions $options = null)`
+- `getMobileAudience(?CallOptions $options = null)`
 - `getMobileThread(?CallOptions $options = null)`
 - `listMobileComments(?CallOptions $options = null)`
 - `respondMobileThread(?CallOptions $options = null)`
