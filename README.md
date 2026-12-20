@@ -1,6 +1,6 @@
 # VediSMM PHP SDK
 
-Official native PHP client for all 117 operations of the VediSMM user API v1. The package contains no administrative API.
+Official native PHP client for all 118 operations of the VediSMM user API v1. The package contains no administrative API.
 
 [Русская версия](README.ru.md) · [API documentation](https://vedismm.ru/docs/api) · [Security policy](SECURITY.md)
 
@@ -16,7 +16,7 @@ Until the package is published on Packagist, register the official repository on
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.8.1
+composer require vedismm/sdk:0.9.0
 ```
 
 ## Quick start
@@ -97,7 +97,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 118 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
@@ -106,3 +106,7 @@ Send `"vk_message_button": true` at the top level of a constraint check or draft
 ## Request limits
 
 Authenticated requests send `sdk-php` in `X-VediSMM-Client`. API, MCP, SDK and plugin requests share a per-user quota. On HTTP 429, wait for the number of seconds in `Retry-After`. Check usage in the [dashboard](https://vedismm.ru/app/api).
+
+## Audience report
+
+Use `getAnalyticsAudienceReport` under analytics with `analytics:read`. Example request `GET /api/v1/analytics/audience-report?days=30&limit=20&page=1`. Optionally filter by `network` and `account_id`. Read today's UTC totals from `data.overview` and `groups`, latest account readings from `rows` and 7, 30 or 90 days of history including both boundaries from `series`. While `has_more` is true, increment `page` for more accounts. Never sum page summaries. `null` means unavailable. Changes over 1, 7 and 30 days compare objects measured on both dates.

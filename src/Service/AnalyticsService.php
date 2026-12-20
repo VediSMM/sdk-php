@@ -16,6 +16,12 @@ final class AnalyticsService extends AbstractService
     }
 
     /** @return ApiResponse<mixed> */
+    public function getAnalyticsAudienceReport(?CallOptions $options = null): ApiResponse
+    {
+        return $this->call('getAnalyticsAudienceReport', $options);
+    }
+
+    /** @return ApiResponse<mixed> */
     public function getAnalyticsNetworks(?CallOptions $options = null): ApiResponse
     {
         return $this->call('getAnalyticsNetworks', $options);
