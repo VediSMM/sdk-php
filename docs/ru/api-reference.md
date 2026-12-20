@@ -1,6 +1,6 @@
 # Справочник методов PHP SDK
 
-Фасад предоставляет ровно 118 операций пользовательского API v1. Административных методов намеренно нет.
+Фасад предоставляет ровно 119 операций пользовательского API v1. Административных методов намеренно нет.
 
 Каждый метод принимает необязательный `VediSMM\Value\CallOptions` и возвращает `VediSMM\Value\ApiResponse`.
 
@@ -141,6 +141,7 @@
 ## `mobile`
 
 - `getMobileActivity(?CallOptions $options = null)`
+- `getMobileAudience(?CallOptions $options = null)`
 - `getMobileThread(?CallOptions $options = null)`
 - `listMobileComments(?CallOptions $options = null)`
 - `respondMobileThread(?CallOptions $options = null)`
