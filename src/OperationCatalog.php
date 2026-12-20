@@ -311,6 +311,16 @@ final class OperationCatalog
             'response_statuses' => ["200","401","403","422","429","500","503"],
             'capabilities' => ["authenticated","service_unavailable"],
         ],
+        "getAnalyticsAudienceReport" => [
+            'method' => "get",
+            'path' => "/analytics/audience-report",
+            'tag' => "Analytics",
+            'authenticated' => true,
+            'scopes' => ["analytics:read"],
+            'request_content_types' => [],
+            'response_statuses' => ["200","401","403","422","429","500","503"],
+            'capabilities' => ["authenticated","service_unavailable"],
+        ],
         "getAnalyticsNetworks" => [
             'method' => "get",
             'path' => "/analytics/networks",

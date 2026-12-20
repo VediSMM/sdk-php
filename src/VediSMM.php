@@ -50,7 +50,7 @@ final class VediSMM
         'calendar' => ['listCalendarEvents', 'commitCalendarImport', 'getCalendarReadiness', 'previewCalendarImport'],
         'projects' => ['archiveProject', 'attachProjectAsset', 'createProject', 'getProject', 'listProjects', 'updateProject'],
         'pluginPublications' => ['createPluginPublicationDraft', 'preflightPluginPublication', 'publishPluginPublication', 'schedulePluginPublication'],
-        'analytics' => ['getAnalyticsAudience', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts', 'listAnalyticsVkPosts'],
+        'analytics' => ['getAnalyticsAudience', 'getAnalyticsAudienceReport', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts', 'listAnalyticsVkPosts'],
         'mobile' => ['getMobileActivity', 'getMobileThread', 'listMobileComments', 'respondMobileThread'],
         'trackingLinks' => ['archiveTrackingLink', 'createTrackingLink', 'disableTrackingLink', 'getTrackingLink', 'listTrackingLinks'],
         'trackingAnalytics' => ['getTrackingAnalyticsGeo', 'getTrackingAnalyticsSummary', 'getTrackingAnalyticsTimeseries', 'listTrackingAnalyticsLinks', 'listTrackingAnalyticsPosts', 'listTrackingAnalyticsSources'],
