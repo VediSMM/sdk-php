@@ -16,7 +16,7 @@
 
 ```bash
 composer config repositories.vedismm-sdk vcs https://github.com/VediSMM/sdk-php
-composer require vedismm/sdk:0.9.1
+composer require vedismm/sdk:0.10.0
 ```
 
 ## Быстрый старт
