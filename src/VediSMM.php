@@ -47,7 +47,7 @@ final class VediSMM
         'media' => ['deleteMedia', 'getMedia', 'getMediaContent', 'getSignedMediaContent', 'listMedia', 'uploadMedia'],
         'posts' => ['checkPostConstraints', 'createPostDraft', 'deletePostDraft', 'getPost', 'listPosts', 'schedulePost', 'unschedulePost', 'updatePostDraft'],
         'jobs' => ['deletePostEverywhere', 'getPublicationJob', 'listPublicationJobs', 'publishPost', 'recoverPostTarget', 'retryPostTargets'],
-        'calendar' => ['listCalendarEvents', 'commitCalendarImport', 'getCalendarReadiness', 'previewCalendarImport'],
+        'calendar' => ['listCalendarEvents', 'commitCalendarImport', 'updateRssSource', 'previewRssSource', 'pauseRssSource', 'listRssSources', 'getRssSource', 'deleteRssSource', 'createRssSource', 'getCalendarReadiness', 'previewCalendarImport'],
         'projects' => ['archiveProject', 'attachProjectAsset', 'createProject', 'getProject', 'listProjects', 'updateProject'],
         'pluginPublications' => ['createPluginPublicationDraft', 'preflightPluginPublication', 'publishPluginPublication', 'schedulePluginPublication'],
         'analytics' => ['getAnalyticsAudience', 'getAnalyticsAudienceReport', 'getAnalyticsNetworks', 'getAnalyticsSummary', 'getAnalyticsTimeseries', 'listAnalyticsPosts', 'listAnalyticsVkPosts'],

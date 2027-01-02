@@ -1,6 +1,6 @@
 # PHP SDK API reference
 
-The facade exposes exactly the 119 user API v1 operations below. Administrative operations are intentionally absent.
+The facade exposes exactly the 126 user API v1 operations below. Administrative operations are intentionally absent.
 
 Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSMM\Value\ApiResponse`.
 
@@ -124,6 +124,13 @@ Every method accepts an optional `VediSMM\Value\CallOptions` and returns `VediSM
 ## `calendar`
 
 - `commitCalendarImport(?CallOptions $options = null)`
+- `updateRssSource(?CallOptions $options = null)`
+- `previewRssSource(?CallOptions $options = null)`
+- `pauseRssSource(?CallOptions $options = null)`
+- `listRssSources(?CallOptions $options = null)`
+- `getRssSource(?CallOptions $options = null)`
+- `deleteRssSource(?CallOptions $options = null)`
+- `createRssSource(?CallOptions $options = null)`
 - `getCalendarReadiness(?CallOptions $options = null)`
 - `previewCalendarImport(?CallOptions $options = null)`
 - `listCalendarEvents(?CallOptions $options = null)`
